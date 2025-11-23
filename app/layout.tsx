@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GoogleTagManager } from '@next/third-parties/google';
 import './globals.css';
 import { CartProvider } from '@/app/context/CartContext';
 import { Header } from '@/app/components/Header';
@@ -7,6 +8,8 @@ export const metadata: Metadata = {
   title: 'Analytics Practice Shop',
   description: 'A demo shop for practicing web analytics with GTM and GA4',
 };
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
 
 export default function RootLayout({
   children,
@@ -27,6 +30,8 @@ export default function RootLayout({
             <p>&copy; 2025 Analytics Practice Shop. Built with Next.js.</p>
           </footer>
         </CartProvider>
+
+        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       </body>
     </html>
   );
